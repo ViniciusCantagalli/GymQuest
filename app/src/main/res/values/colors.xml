@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#FF0F0F14</color>
+    <color name="superficie">#FF1B1B24</color>
+    <color name="superficie_variante">#FF2A2A36</color>
+    <color name="texto_principal">#FFF4F4F7</color>
+    <color name="texto_secundario">#FFB4B4C2</color>
+
+    <!-- Cor principal (verde "energia") e cor do XP (dourado) -->
+    <color name="primaria">#FF4ADE80</color>
+    <color name="na_primaria">#FF0B1A10</color>
+    <color name="xp">#FFFACC15</color>
+
+    <!-- Cores dos badges de dificuldade (texto escuro por cima, bom contraste) -->
+    <color name="dificuldade_facil">#FF4ADE80</color>
+    <color name="dificuldade_media">#FFFACC15</color>
+    <color name="dificuldade_dificil">#FFF87171</color>
+    <color name="texto_badge_colorido">#FF111111</color>
+
+    <color name="icone_fundo">#FF1B1B24</color>
+</resources>

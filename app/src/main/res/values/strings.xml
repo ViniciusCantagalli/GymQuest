@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">GymQuest</string>
+
+    <!-- Geral -->
+    <string name="voltar">Voltar</string>
+    <string name="nivel_titulo">Nível %1$d · %2$s</string>
+    <string name="xp_progresso">%1$s / %2$s XP</string>
+    <string name="xp_recompensa">+%1$d XP</string>
+    <string name="xp_para_proximo_nivel">Faltam %1$d XP para o nível %2$d</string>
+
+    <!-- Tela de missões -->
+    <string name="missoes_titulo">Missões</string>
+    <string name="missoes_resumo">%1$d de %2$d missões concluídas</string>
+    <string name="abrir_perfil">Perfil</string>
+    <string name="abrir_perfil_descricao">Abrir meu perfil</string>
+    <string name="progresso_valor">%1$s / %2$s %3$s</string>
+    <string name="concluida">Concluída</string>
+
+    <!-- Detalhe da missão -->
+    <string name="detalhe_titulo">Detalhe da missão</string>
+    <string name="sobre_a_missao">Sobre a missão</string>
+    <string name="progresso">Progresso</string>
+    <string name="porcentagem">%1$d%%</string>
+    <string name="avancar_descricao">Avançar %1$s %2$s</string>
+    <string name="voltar_progresso_descricao">Voltar %1$s %2$s</string>
+    <string name="recompensa">Recompensa</string>
+    <string name="prazo">Prazo</string>
+    <string name="dica">Dica</string>
+    <string name="missao_concluida_banner">🎉 Missão concluída!</string>
+    <string name="missao_concluida_mensagem">Missão concluída! +%1$d XP 🎉</string>
+    <string name="missao_nao_encontrada">Missão não encontrada</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Meu perfil</string>
+    <string name="sequencia">Sequência</string>
+    <string name="sequencia_valor">🔥 %1$d sem.</string>
+    <string name="missoes_concluidas">Missões</string>
+    <string name="missoes_concluidas_valor">✅ %1$d</string>
+    <string name="xp_total">XP total</string>
+    <string name="xp_total_valor">⚡ %1$s</string>
+    <string name="ultimas_conquistas">Últimas conquistas</string>
+    <string name="ver_todas_conquistas">Ver todas as conquistas</string>
+
+    <!-- Conquistas -->
+    <string name="conquistas_titulo">Conquistas</string>
+    <string name="conquistas_resumo">%1$d de %2$d desbloqueadas</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_desbloqueadas">Desbloqueadas</string>
+    <string name="filtro_bloqueadas">Bloqueadas</string>
+    <string name="desbloqueada_em">Desbloqueada em %1$s</string>
+    <string name="bloqueada">🔒 Bloqueada</string>
+    <string name="conquistas_vazio">Nenhuma conquista por aqui ainda.</string>
+</resources>

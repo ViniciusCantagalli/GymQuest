@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Componente reutilizável: etiqueta de dificuldade/categoria. Inflado no código. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/badge_texto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="6dp"
+    android:background="@drawable/badge_shape"
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="3dp"
+    android:textSize="12sp"
+    android:textStyle="bold" />
