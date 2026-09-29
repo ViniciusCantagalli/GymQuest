@@ -5,6 +5,8 @@ import com.viniciuscantagalli.gymquest.model.Conquista
 import com.viniciuscantagalli.gymquest.model.Dificuldade
 import com.viniciuscantagalli.gymquest.model.Jogador
 import com.viniciuscantagalli.gymquest.model.Missao
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 /**
  * Dados simulados do app. Nesta etapa não há banco de dados nem API:
@@ -131,24 +133,60 @@ object DadosMock {
     )
         private set
 
-    val conquistas: List<Conquista> = listOf(
+    var conquistas: List<Conquista> = listOf(
         Conquista("primeira_missao", "🥇", "Primeiro passo", "Conclua sua primeira missão.", "02/09/2026"),
         Conquista("sequencia_3", "🔥", "Em chamas", "Conclua missões por 3 semanas seguidas.", "21/09/2026"),
         Conquista("nivel_5", "⚡", "Guerreiro", "Alcance o nível 5.", "25/09/2026"),
         Conquista("perna", "🦵", "Pernas de aço", "Conclua a missão Dia de perna.", "26/09/2026"),
         Conquista("madrugador", "🌅", "Madrugador", "Registre um treino antes das 7h.", "15/09/2026"),
-        Conquista("km_50", "🏃", "Corredor de elite", "Corra 50 km no total."),
-        Conquista("sequencia_10", "🏆", "Imparável", "Conclua missões por 10 semanas seguidas."),
+        Conquista("nivel_6", "🚀", "Subindo de nível", "Alcance o nível 6."),
+        Conquista("maratonista", "🏃", "Corredor de elite", "Conclua a missão Maratonista."),
+        Conquista("hidratado", "💧", "Hidratação em dia", "Conclua a missão Hidratado."),
         Conquista("peso", "⚖️", "Meta batida", "Conclua a missão Rumo à meta."),
+        Conquista("semana_perfeita", "🌟", "Semana perfeita", "Conclua todas as missões da semana."),
+        Conquista("sequencia_10", "🏆", "Imparável", "Conclua missões por 10 semanas seguidas."),
         Conquista("nivel_10", "👑", "Lenda da academia", "Alcance o nível 10.")
+    )
+        private set
+
+    /**
+     * Regras para desbloquear conquistas durante o uso do app.
+     * Conquistas sem regra aqui (ex.: sequências de semanas) não mudam nesta etapa.
+     */
+    private val regrasDeDesbloqueio: Map<String, () -> Boolean> = mapOf(
+        "nivel_6" to { jogador().nivel >= 6 },
+        "maratonista" to { buscarMissao("maratonista")?.concluida == true },
+        "hidratado" to { buscarMissao("hidratado")?.concluida == true },
+        "peso" to { buscarMissao("rumo_a_meta")?.concluida == true },
+        "semana_perfeita" to { missoes.all { it.concluida } },
+        "nivel_10" to { jogador().nivel >= 10 }
     )
 
     fun buscarMissao(id: String): Missao? {
         return missoes.find { it.id == id }
     }
 
-    fun atualizarMissao(missaoAtualizada: Missao) {
+    /**
+     * Salva a nova versão da missão e verifica se alguma conquista foi desbloqueada.
+     * Retorna as conquistas desbloqueadas agora (ou uma lista vazia).
+     */
+    fun atualizarMissao(missaoAtualizada: Missao): List<Conquista> {
         missoes = missoes.map { if (it.id == missaoAtualizada.id) missaoAtualizada else it }
+        return verificarConquistas()
+    }
+
+    private fun verificarConquistas(): List<Conquista> {
+        val hoje = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        val desbloqueadasAgora = conquistas.filter { conquista ->
+            !conquista.desbloqueada && regrasDeDesbloqueio[conquista.id]?.invoke() == true
+        }
+        if (desbloqueadasAgora.isNotEmpty()) {
+            val ids = desbloqueadasAgora.map { it.id }
+            conquistas = conquistas.map {
+                if (it.id in ids) it.copy(dataDesbloqueio = hoje) else it
+            }
+        }
+        return desbloqueadasAgora
     }
 
     /** O jogador é calculado a partir das missões: concluir uma missão soma o XP dela. */

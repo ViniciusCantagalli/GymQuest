@@ -4,10 +4,11 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.viniciuscantagalli.gymquest.R
 import com.viniciuscantagalli.gymquest.data.DadosMock
 import com.viniciuscantagalli.gymquest.databinding.ActivityDetalheMissaoBinding
+import com.viniciuscantagalli.gymquest.model.Conquista
 import com.viniciuscantagalli.gymquest.model.Missao
 import com.viniciuscantagalli.gymquest.ui.aplicarInsetsDoSistema
 import com.viniciuscantagalli.gymquest.ui.ativarEdgeToEdge
@@ -54,17 +55,34 @@ class DetalheMissaoActivity : AppCompatActivity() {
 
     private fun salvar(missaoAtualizada: Missao) {
         val acabouDeConcluir = !missao.concluida && missaoAtualizada.concluida
+        val nivelAntes = DadosMock.jogador().nivel
+
         missao = missaoAtualizada
-        DadosMock.atualizarMissao(missaoAtualizada)
+        val novasConquistas = DadosMock.atualizarMissao(missaoAtualizada)
         atualizarProgresso()
 
         if (acabouDeConcluir) {
-            Snackbar.make(
-                binding.root,
-                getString(R.string.missao_concluida_mensagem, missao.recompensaXp),
-                Snackbar.LENGTH_LONG
-            ).show()
+            mostrarComemoracao(nivelAntes, novasConquistas)
         }
+    }
+
+    /** Janela com o resumo do que o jogador ganhou: XP, novo nível e conquistas. */
+    private fun mostrarComemoracao(nivelAntes: Int, novasConquistas: List<Conquista>) {
+        val jogador = DadosMock.jogador()
+        val linhas = mutableListOf(getString(R.string.comemoracao_xp, missao.recompensaXp))
+
+        if (jogador.nivel > nivelAntes) {
+            linhas += getString(R.string.comemoracao_nivel, jogador.nivel, jogador.titulo)
+        }
+        novasConquistas.forEach { conquista ->
+            linhas += getString(R.string.comemoracao_conquista, conquista.icone, conquista.titulo)
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.missao_concluida_banner)
+            .setMessage(linhas.joinToString("\n\n"))
+            .setPositiveButton(R.string.comemoracao_ok, null)
+            .show()
     }
 
     /** Informações que não mudam enquanto a tela está aberta. */

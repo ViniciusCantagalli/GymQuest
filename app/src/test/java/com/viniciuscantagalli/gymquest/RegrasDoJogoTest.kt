@@ -1,5 +1,6 @@
 package com.viniciuscantagalli.gymquest
 
+import com.viniciuscantagalli.gymquest.data.DadosMock
 import com.viniciuscantagalli.gymquest.model.Categoria
 import com.viniciuscantagalli.gymquest.model.Dificuldade
 import com.viniciuscantagalli.gymquest.model.Jogador
@@ -60,6 +61,24 @@ class RegrasDoJogoTest {
         assertEquals(300, jogador.xpNoNivel)
         assertEquals(200, jogador.xpParaProximoNivel)
         assertEquals("Guerreiro", jogador.titulo)
+    }
+
+    @Test
+    fun concluirRumoAMeta_desbloqueiaMetaBatidaESobeDeNivel() {
+        val nivelAntes = DadosMock.jogador().nivel
+        var rumoAMeta = DadosMock.buscarMissao("rumo_a_meta")!!
+        val desbloqueadas = mutableListOf<String>()
+
+        while (!rumoAMeta.concluida) {
+            rumoAMeta = rumoAMeta.avancar()!!
+            desbloqueadas += DadosMock.atualizarMissao(rumoAMeta).map { it.id }
+        }
+
+        assertTrue("peso" in desbloqueadas)
+        assertTrue("nivel_6" in desbloqueadas)
+        assertEquals(nivelAntes + 1, DadosMock.jogador().nivel)
+        // Uma conquista só é desbloqueada uma vez
+        assertTrue(DadosMock.atualizarMissao(rumoAMeta).isEmpty())
     }
 
     @Test(expected = IllegalArgumentException::class)

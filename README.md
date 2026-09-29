@@ -13,9 +13,9 @@ O app não monta treinos nem dietas: ele acompanha **metas e constância**, com 
 | Tela | O que faz |
 |---|---|
 | **Missões** (inicial) | Nível e barra de XP do jogador + lista de missões (`RecyclerView`) com progresso, recompensa e badges de dificuldade/categoria |
-| **Detalhe da missão** | Descrição, progresso com botões **+** e **−**, recompensa, prazo e dica (opcional). Ao concluir, mostra a comemoração e soma o XP |
+| **Detalhe da missão** | Descrição, progresso com botões **+** e **−**, recompensa, prazo e dica (opcional). Ao concluir, soma o XP e abre uma comemoração com o XP ganho, o novo nível (se subiu) e as conquistas desbloqueadas |
 | **Perfil** | Avatar, nível, estatísticas (sequência, missões concluídas, XP total) e as últimas conquistas |
-| **Conquistas** | Lista de todas as conquistas em um `Fragment`, com filtro Todas / Desbloqueadas / Bloqueadas. Tocar em uma conquista mostra como desbloqueá-la |
+| **Conquistas** | Lista de todas as conquistas em um `Fragment`, com filtro Todas / Desbloqueadas / Bloqueadas. Tocar em uma conquista mostra como desbloqueá-la. Algumas são desbloqueadas durante o uso (ex.: concluir a missão Rumo à meta desbloqueia "Meta batida") |
 
 Fluxo de navegação: `Missões → Detalhe` (o ID da missão é passado pela `Intent`) e `Missões → Perfil → Conquistas`.
 

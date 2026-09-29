@@ -27,7 +27,10 @@
     <string name="prazo">Prazo</string>
     <string name="dica">Dica</string>
     <string name="missao_concluida_banner">🎉 Missão concluída!</string>
-    <string name="missao_concluida_mensagem">Missão concluída! +%1$d XP 🎉</string>
+    <string name="comemoracao_xp">⚡ Você ganhou +%1$d XP</string>
+    <string name="comemoracao_nivel">🚀 Subiu para o nível %1$d · %2$s!</string>
+    <string name="comemoracao_conquista">%1$s Conquista desbloqueada: %2$s</string>
+    <string name="comemoracao_ok">Show!</string>
     <string name="missao_nao_encontrada">Missão não encontrada</string>
 
     <!-- Perfil -->
