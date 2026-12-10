@@ -1,8 +1,8 @@
 package com.viniciuscantagalli.gymquest.model
 
-import androidx.annotation.ColorRes
-import com.viniciuscantagalli.gymquest.R
+import kotlinx.serialization.Serializable
 
+@Serializable
 enum class Categoria(val rotulo: String) {
     MUSCULACAO("Musculação"),
     CARDIO("Cardio"),
@@ -10,16 +10,21 @@ enum class Categoria(val rotulo: String) {
     SAUDE("Saúde")
 }
 
-enum class Dificuldade(val rotulo: String, @param:ColorRes val cor: Int) {
-    FACIL("Fácil", R.color.dificuldade_facil),
-    MEDIA("Média", R.color.dificuldade_media),
-    DIFICIL("Difícil", R.color.dificuldade_dificil)
+/** A cor de cada dificuldade fica na interface (ui/Componentes.kt). */
+@Serializable
+enum class Dificuldade(val rotulo: String) {
+    FACIL("Fácil"),
+    MEDIA("Média"),
+    DIFICIL("Difícil")
 }
 
 /**
  * Uma missão do jogador. É imutável: avançar ou voltar o progresso
  * gera uma nova cópia (via copy) em vez de alterar o objeto atual.
+ *
+ * @Serializable permite converter a missão de/para JSON com kotlinx.serialization.
  */
+@Serializable
 data class Missao(
     val id: String,
     val icone: String,

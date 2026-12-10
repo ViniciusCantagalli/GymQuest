@@ -1,10 +1,12 @@
 package com.viniciuscantagalli.gymquest
 
-import com.viniciuscantagalli.gymquest.data.DadosMock
 import com.viniciuscantagalli.gymquest.model.Categoria
+import com.viniciuscantagalli.gymquest.model.Conquista
+import com.viniciuscantagalli.gymquest.model.DadosDoJogo
 import com.viniciuscantagalli.gymquest.model.Dificuldade
 import com.viniciuscantagalli.gymquest.model.Jogador
 import com.viniciuscantagalli.gymquest.model.Missao
+import com.viniciuscantagalli.gymquest.model.RegrasDoJogo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -12,8 +14,8 @@ import org.junit.Test
 
 class RegrasDoJogoTest {
 
-    private fun missao(meta: Int, progresso: Int = 0, passo: Int = 1) = Missao(
-        id = "teste",
+    private fun missao(meta: Int, progresso: Int = 0, passo: Int = 1, id: String = "teste") = Missao(
+        id = id,
         icone = "🏋️",
         titulo = "Teste",
         descricao = "Missão de teste",
@@ -64,21 +66,33 @@ class RegrasDoJogoTest {
     }
 
     @Test
-    fun concluirRumoAMeta_desbloqueiaMetaBatidaESobeDeNivel() {
-        val nivelAntes = DadosMock.jogador().nivel
-        var rumoAMeta = DadosMock.buscarMissao("rumo_a_meta")!!
-        val desbloqueadas = mutableListOf<String>()
+    fun concluirRumoAMeta_desbloqueiaMetaBatidaENivel6() {
+        val conquistas = listOf(
+            Conquista("peso", "⚖️", "Meta batida", "Conclua a missão Rumo à meta."),
+            Conquista("nivel_6", "🚀", "Subindo de nível", "Alcance o nível 6."),
+            Conquista("nivel_10", "👑", "Lenda da academia", "Alcance o nível 10.")
+        )
+        // Igual aos dados reais: 2.100 XP anteriores + 200 do Dia de perna (já concluída) = 2.300 XP (nível 5)
+        val diaDePerna = missao(meta = 3, progresso = 3, id = "dia_de_perna").copy(recompensaXp = 200)
+        val antes = DadosDoJogo(listOf(diaDePerna, missao(meta = 2, progresso = 1, id = "rumo_a_meta")), conquistas)
+        assertTrue(RegrasDoJogo.conquistasParaDesbloquear(antes).isEmpty())
 
-        while (!rumoAMeta.concluida) {
-            rumoAMeta = rumoAMeta.avancar()!!
-            desbloqueadas += DadosMock.atualizarMissao(rumoAMeta).map { it.id }
-        }
+        // Concluir Rumo à meta soma +300 XP = 2.600 XP (nível 6)
+        val rumoAMeta = antes.missoes[1].avancar()!!.copy(recompensaXp = 300)
+        val depois = antes.copy(missoes = listOf(diaDePerna, rumoAMeta))
+        val desbloqueadas = RegrasDoJogo.conquistasParaDesbloquear(depois).map { it.id }
 
-        assertTrue("peso" in desbloqueadas)
-        assertTrue("nivel_6" in desbloqueadas)
-        assertEquals(nivelAntes + 1, DadosMock.jogador().nivel)
-        // Uma conquista só é desbloqueada uma vez
-        assertTrue(DadosMock.atualizarMissao(rumoAMeta).isEmpty())
+        assertEquals(6, depois.jogador().nivel)
+        assertEquals(listOf("peso", "nivel_6"), desbloqueadas)
+    }
+
+    @Test
+    fun conquistaJaDesbloqueada_naoEhDesbloqueadaDeNovo() {
+        val dados = DadosDoJogo(
+            missoes = listOf(missao(meta = 1, progresso = 1, id = "maratonista")),
+            conquistas = listOf(Conquista("maratonista", "🏃", "Corredor", "…", "01/12/2026"))
+        )
+        assertTrue(RegrasDoJogo.conquistasParaDesbloquear(dados).isEmpty())
     }
 
     @Test(expected = IllegalArgumentException::class)

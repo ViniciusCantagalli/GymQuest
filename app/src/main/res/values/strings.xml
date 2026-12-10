@@ -3,6 +3,15 @@
 
     <!-- Geral -->
     <string name="voltar">Voltar</string>
+    <string name="carregando">Carregando suas missões…</string>
+    <string name="erro_titulo">Não foi possível carregar</string>
+    <string name="erro_mensagem">Algo deu errado ao ler os dados do jogo.</string>
+    <string name="tentar_de_novo">Tentar de novo</string>
+    <string name="erro_ao_salvar">Não foi possível salvar o seu progresso.</string>
+    <string name="restaurar_dados">Restaurar dados iniciais</string>
+    <string name="restaurar_dados_mensagem">Todo o progresso salvo será apagado e as missões voltam ao início. Deseja continuar?</string>
+    <string name="restaurar">Restaurar</string>
+    <string name="cancelar">Cancelar</string>
     <string name="nivel_titulo">Nível %1$d · %2$s</string>
     <string name="xp_progresso">%1$s / %2$s XP</string>
     <string name="xp_recompensa">+%1$d XP</string>
@@ -13,6 +22,7 @@
     <string name="missoes_resumo">%1$d de %2$d missões concluídas</string>
     <string name="abrir_perfil">Perfil</string>
     <string name="abrir_perfil_descricao">Abrir meu perfil</string>
+    <string name="missoes_vazio">Nenhuma missão nesta semana.</string>
     <string name="progresso_valor">%1$s / %2$s %3$s</string>
     <string name="concluida">Concluída</string>
 

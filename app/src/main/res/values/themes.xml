@@ -1,34 +1,6 @@
 <resources>
-    <!-- Tema escuro com cara de jogo -->
-    <style name="Base.Theme.GymQuest" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:colorBackground">@color/fundo</item>
-        <item name="colorSurface">@color/superficie</item>
-        <item name="colorSurfaceVariant">@color/superficie_variante</item>
-        <item name="colorOnBackground">@color/texto_principal</item>
-        <item name="colorOnSurface">@color/texto_principal</item>
-        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
-        <item name="colorPrimary">@color/primaria</item>
-        <item name="colorOnPrimary">@color/na_primaria</item>
-        <item name="colorSecondary">@color/xp</item>
-    </style>
-
-    <style name="Theme.GymQuest" parent="Base.Theme.GymQuest" />
-
-    <!-- Estilos reutilizados nos layouts -->
-    <style name="GymQuest.Card" parent="">
-        <item name="android:background">@drawable/card_background</item>
-        <item name="android:padding">16dp</item>
-    </style>
-
-    <style name="GymQuest.TituloCard" parent="">
-        <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/texto_principal</item>
-        <item name="android:layout_marginBottom">8dp</item>
-    </style>
-
-    <style name="GymQuest.TextoSecundario" parent="">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/texto_secundario</item>
+    <!-- Tema só da janela (fundo escuro enquanto o app abre). As cores das telas ficam em ui/theme/Tema.kt -->
+    <style name="Theme.GymQuest" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
     </style>
 </resources>

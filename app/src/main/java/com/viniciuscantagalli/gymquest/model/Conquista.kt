@@ -1,5 +1,8 @@
 package com.viniciuscantagalli.gymquest.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Conquista(
     val id: String,
     val icone: String,
