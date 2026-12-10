@@ -93,4 +93,4 @@ O fluxo de dados é sempre o mesmo: a tela mostra o `uiState` do `ViewModel` →
 | Dados sensíveis fora do GitHub | O app não usa nenhuma chave, senha ou credencial |
 | Dados sensíveis fora do Logcat | O app não escreve nada no Logcat (nenhum `Log`/`println`) |
 
-> A versão da Etapa 1 (Android Views com XML) continua no histórico do Git, no commit `2032234`.
+> A versão da Etapa 1 (Android Views com XML) continua no histórico do Git, na tag `etapa-1`.
